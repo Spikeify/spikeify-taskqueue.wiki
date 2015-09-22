@@ -99,4 +99,8 @@ manager.check("myQueue");
 
 The `check` call should be triggered regularly via cron job on each instance where the queue service is running. It takes care of stopping/starting the queue service in case the service has been stopped or started on some other instance.
 
-If you are running the queue service on only one instance then the `check` is not needed.
+If you are running the queue service on only one instance then the `check` is not needed. Just start up the queue manually:
+
+```java
+manager.start("myQueue");
+```
