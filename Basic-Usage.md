@@ -29,7 +29,8 @@ For most cases only the `add(Job job, String queueName)` method will be needed.
 
 Creating a new job is easy. Just inherit from the `Job` interface and implement `TaskResult execute(TaskContext context)` method.
 
-`public class SimpleJob implements Job {
+```java
+public class SimpleJob implements Job {
 
 	private int property;
 
@@ -59,7 +60,8 @@ Creating a new job is easy. Just inherit from the `Job` interface and implement 
 
 		return TaskResult.ok();
 	}
-}`
+}
+```
 
 Following must be considered:
 - jobs should be small atomic tasks, not running more than a few minutes (currently 10 minutes by default)
@@ -81,13 +83,19 @@ Once a job has been added to the queue, the queue manager takes over:
 ### TaskQueueManager - job execution
 
 In order to start queue following must be done:
-1. Register queue 
-`TaskQueueService queues = new DefaultTaskQueueService(spikeify);`
-`TaskQueueManager manager = new DefaultTaskQueueManager(spikeify, queues);`
-`manager.register("myQueue", true);`
+- Register queue 
 
-1. Start queue / check
-`manager.check("myQueue");`
+```java
+TaskQueueService queues = new DefaultTaskQueueService(spikeify);`
+TaskQueueManager manager = new DefaultTaskQueueManager(spikeify, queues);`
+manager.register("myQueue", true);`
+```
+
+- Start queue / check
+
+```java
+manager.check("myQueue");
+```
 
 The `check` call should be triggered regularly via cron job on each instance where the queue service is running. It takes care of stopping/starting the queue service in case the service has been stopped or started on some other instance.
 
