@@ -86,9 +86,9 @@ In order to start queue following must be done:
 - Register queue 
 
 ```java
-TaskQueueService queues = new DefaultTaskQueueService(spikeify);`
-TaskQueueManager manager = new DefaultTaskQueueManager(spikeify, queues);`
-manager.register("myQueue", true);`
+TaskQueueService queues = new DefaultTaskQueueService(spikeify);
+TaskQueueManager manager = new DefaultTaskQueueManager(spikeify, queues);
+manager.register("myQueue", true);
 ```
 
 - Start queue / check
