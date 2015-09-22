@@ -11,6 +11,7 @@ Include the `spikeify-taskqueue.jar` lib in your project or add a maven dependen
     <artifactId>taskqueue</artifactId>
     <version>0.1.4</version>
 </dependency>
+```
 
 ## Basic services
 
