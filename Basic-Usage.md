@@ -9,7 +9,7 @@ Include the `spikeify-taskqueue.jar` lib in your project or add a maven dependen
 <dependency>
     <groupId>com.spikeify</groupId>
     <artifactId>taskqueue</artifactId>
-    <version>0.1.4</version>
+    <version>0.1.9</version>
 </dependency>
 ```
 
